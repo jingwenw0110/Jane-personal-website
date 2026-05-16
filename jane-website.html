@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jane Wang | 王婧雯</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #f2a7bb;
+    --rose-light: #fce8ee;
+    --rose-dark: #c4607a;
+    --sage: #a8c5a0;
+    --sage-light: #e8f2e6;
+    --cream: #fdf6f0;
+    --warm-white: #fff9f5;
+    --text: #3d2b2b;
+    --text-muted: #8a6b6b;
+    --lavender: #c5b8e8;
+    --lavender-light: #f0ecfb;
+    --peach: #f5c9a7;
+    --doraemon: #1a9fd4;
+    --doraemon-light: #d6f0fa;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(253,246,240,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(242,167,187,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: 1.3rem;
+    color: var(--rose-dark); letter-spacing: 0.02em;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 0.85rem; font-weight: 400;
+    color: var(--text-muted); letter-spacing: 0.08em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rose-dark); }
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+  .nav-lang { display: flex; gap: 0.5rem; }
+  .lang-btn {
+    font-size: 0.75rem; padding: 0.25rem 0.6rem;
+    border-radius: 999px; border: 1px solid var(--rose);
+    background: transparent; color: var(--text-muted);
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .lang-btn.active, .lang-btn:hover { background: var(--rose); color: white; border-color: var(--rose); }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 7rem 2.5rem 4rem; position: relative; overflow: hidden;
+  }
+  .hero-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(60px); }
+  .blob-1 { width: 400px; height: 400px; background: var(--rose); opacity: 0.18; top: -80px; right: -80px; }
+  .blob-2 { width: 300px; height: 300px; background: var(--lavender); opacity: 0.18; bottom: 60px; left: -60px; }
+  .blob-3 { width: 220px; height: 220px; background: var(--doraemon); opacity: 0.1; top: 45%; right: 18%; }
+
+  .hero-content { position: relative; z-index: 1; max-width: 680px; }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--rose-dark); background: var(--rose-light);
+    padding: 0.4rem 1rem; border-radius: 999px; margin-bottom: 1.5rem; font-weight: 500;
+  }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--rose); }
+
+  /* Greeting animation */
+  .lang-badge {
+    display: inline-block; font-size: 0.72rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--rose-dark); background: var(--rose-light);
+    padding: 0.22rem 0.7rem; border-radius: 999px; margin-bottom: 0.6rem;
+    font-style: normal; font-family: 'DM Sans', sans-serif;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 4.5rem);
+    line-height: 1.1; color: var(--text); margin-bottom: 0.5rem;
+    display: flex; align-items: baseline; gap: 0.3em; flex-wrap: wrap;
+  }
+  .greeting-prefix {
+    opacity: 0; transform: translateY(8px);
+    animation: fadeUp 0.45s ease forwards;
+  }
+  .greeting-name { font-style: italic; color: var(--rose-dark); }
+
+  @keyframes slideUp   { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes slideDown { from { opacity:1; transform:translateY(0); }    to { opacity:0; transform:translateY(-14px); } }
+  .prefix-out { animation: slideDown 0.3s ease forwards !important; }
+  .prefix-in  { opacity:0; animation: slideUp 0.35s ease forwards !important; }
+
+  .hero-subtitle-cn {
+    font-family: 'Noto Serif SC', serif; font-size: 1.05rem; font-weight: 300;
+    color: var(--text-muted); margin-bottom: 1.5rem; letter-spacing: 0.05em;
+  }
+  .hero-desc {
+    font-size: 1rem; line-height: 1.8; color: var(--text-muted);
+    max-width: 480px; margin-bottom: 1.2rem;
+  }
+  .dora-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--doraemon-light); color: var(--doraemon);
+    font-size: 0.78rem; font-weight: 500;
+    padding: 0.3rem 0.9rem; border-radius: 999px;
+    border: 1px solid rgba(26,159,212,0.25); margin-bottom: 1.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 0.75rem 2rem; border-radius: 999px;
+    background: var(--rose-dark); color: white;
+    font-size: 0.9rem; font-weight: 500; text-decoration: none;
+    transition: all 0.2s; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { background: #b34f67; transform: translateY(-1px); }
+  .btn-secondary {
+    padding: 0.75rem 2rem; border-radius: 999px;
+    background: transparent; color: var(--rose-dark);
+    font-size: 0.9rem; font-weight: 500; text-decoration: none;
+    transition: all 0.2s; border: 1.5px solid var(--rose);
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+  }
+  .btn-secondary:hover { background: var(--rose-light); transform: translateY(-1px); }
+
+  .deco-dots {
+    position: absolute; right: 10%; top: 50%; transform: translateY(-50%);
+    z-index: 1; display: grid; grid-template-columns: repeat(5, 12px);
+    gap: 10px; opacity: 0.2;
+  }
+  .deco-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--rose-dark); }
+
+  /* ── Sections ── */
+  section { padding: 5rem 2.5rem; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--rose-dark); font-weight: 500; margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1.2; margin-bottom: 1rem; color: var(--text);
+  }
+  .section-title em { font-style: italic; color: var(--rose-dark); }
+  .section-sub {
+    font-family: 'Noto Serif SC', serif; font-weight: 300;
+    font-size: 0.95rem; color: var(--text-muted); margin-bottom: 2.5rem; letter-spacing: 0.08em;
+  }
+
+  /* ── About ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  @media (max-width: 640px) { .about-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  .about-text p { font-size: 0.95rem; line-height: 1.9; color: var(--text-muted); margin-bottom: 1rem; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card {
+    background: var(--warm-white); border: 1px solid rgba(242,167,187,0.25);
+    border-radius: 16px; padding: 1.25rem;
+  }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--rose-dark); line-height: 1; margin-bottom: 0.25rem; }
+  .stat-label { font-size: 0.78rem; color: var(--text-muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .tag { font-size: 0.8rem; padding: 0.3rem 0.8rem; border-radius: 999px; }
+  .tag-rose { background: var(--rose-light); color: var(--rose-dark); }
+  .tag-sage { background: var(--sage-light); color: #4a7a42; }
+  .tag-lavender { background: var(--lavender-light); color: #6a57a8; }
+  .tag-blue { background: var(--doraemon-light); color: var(--doraemon); }
+
+  /* ── Experience ── */
+  .alt-bg { background: var(--warm-white); border-top: 1px solid rgba(242,167,187,0.15); border-bottom: 1px solid rgba(242,167,187,0.15); }
+  .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .exp-card {
+    background: white; border: 1px solid rgba(242,167,187,0.2);
+    border-radius: 20px; padding: 1.5rem 1.75rem; transition: all 0.25s;
+  }
+  .exp-card:hover { transform: translateY(-2px); border-color: var(--rose); box-shadow: 0 8px 24px rgba(242,167,187,0.15); }
+  .exp-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+  .exp-role { font-size: 1rem; font-weight: 500; color: var(--text); margin-bottom: 0.2rem; }
+  .exp-org { font-size: 0.85rem; color: var(--text-muted); }
+  .exp-date { font-size: 0.75rem; color: var(--rose-dark); background: var(--rose-light); padding: 0.25rem 0.75rem; border-radius: 999px; white-space: nowrap; font-weight: 500; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; padding: 0.2rem 0 0.2rem 1.2rem; position: relative; }
+  .exp-bullets li::before { content: '·'; position: absolute; left: 0; color: var(--rose); font-size: 1.2rem; line-height: 1.2; }
+
+  /* ── Projects ── */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: white; border: 1px solid rgba(242,167,187,0.2);
+    border-radius: 20px; padding: 1.5rem; transition: all 0.25s; cursor: pointer;
+  }
+  .project-card:hover { transform: translateY(-4px); border-color: var(--rose); box-shadow: 0 12px 32px rgba(242,167,187,0.18); }
+  .project-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 1rem; }
+  .ic-rose { background: var(--rose-light); }
+  .ic-lavender { background: var(--lavender-light); }
+  .ic-blue { background: var(--doraemon-light); }
+  .ic-sage { background: var(--sage-light); }
+  .project-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.4rem; color: var(--text); }
+  .project-card p { font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1rem; }
+  .project-link { font-size: 0.78rem; color: var(--rose-dark); text-decoration: none; font-weight: 500; }
+  .project-link:hover { text-decoration: underline; }
+
+  /* ── Blog ── */
+  .blog-list { display: flex; flex-direction: column; gap: 1.2rem; max-width: 760px; }
+  .post-card {
+    background: white; border: 1px solid rgba(242,167,187,0.2);
+    border-radius: 18px; padding: 1.4rem 1.6rem; transition: all 0.25s; cursor: pointer;
+  }
+  .post-card:hover { transform: translateY(-2px); border-color: var(--rose); box-shadow: 0 8px 24px rgba(242,167,187,0.13); }
+  .post-meta { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.7rem; flex-wrap: wrap; }
+  .post-date { font-size: 0.75rem; color: var(--text-muted); }
+  .post-tag { font-size: 0.72rem; padding: 0.2rem 0.65rem; border-radius: 999px; font-weight: 500; }
+  .pt-life { background: var(--rose-light); color: var(--rose-dark); }
+  .pt-study { background: var(--lavender-light); color: #6a57a8; }
+  .pt-dora { background: var(--doraemon-light); color: var(--doraemon); }
+  .pt-work { background: var(--sage-light); color: #4a7a42; }
+  .post-title { font-size: 1.05rem; font-weight: 500; color: var(--text); margin-bottom: 0.5rem; line-height: 1.4; }
+  .post-excerpt { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 0.9rem; }
+  .post-read { font-size: 0.78rem; color: var(--rose-dark); font-weight: 500; text-decoration: none; }
+  .post-read:hover { text-decoration: underline; }
+
+  .blog-note {
+    margin-top: 1.5rem; padding: 1rem 1.25rem;
+    background: var(--rose-light); border-radius: 12px;
+    font-size: 0.83rem; color: #7a3a4a; line-height: 1.6; max-width: 760px;
+  }
+
+  /* ── Contact ── */
+  .contact-card {
+    background: linear-gradient(135deg, #fce8ee 0%, #f0ecfb 50%, #d6f0fa 100%);
+    border-radius: 24px; padding: 3rem; text-align: center;
+    border: 1px solid rgba(242,167,187,0.3); position: relative; overflow: hidden;
+  }
+  .contact-card::before {
+    content: ''; position: absolute; width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(26,159,212,0.08); top: -60px; right: -60px;
+  }
+  .contact-card h2 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 0.5rem; color: var(--text); }
+  .contact-card p { color: var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem; line-height: 1.7; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.6rem 1.2rem; border-radius: 999px; background: white;
+    color: var(--text-muted); font-size: 0.83rem; text-decoration: none;
+    border: 1px solid rgba(242,167,187,0.3); transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--rose); color: var(--rose-dark); transform: translateY(-1px); }
+
+  /* ── Footer ── */
+  footer {
+    padding: 2rem 2.5rem; text-align: center;
+    border-top: 1px solid rgba(242,167,187,0.15);
+  }
+  footer p { font-size: 0.8rem; color: var(--text-muted); }
+  footer span { color: var(--rose); }
+
+  /* ── Animations ── */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  .anim-1 { animation: fadeUp 0.5s 0.0s ease both; }
+  .anim-2 { animation: fadeUp 0.5s 0.1s ease both; }
+  .anim-3 { animation: fadeUp 0.5s 0.25s ease both; }
+  .anim-4 { animation: fadeUp 0.5s 0.35s ease both; }
+  .anim-5 { animation: fadeUp 0.5s 0.45s ease both; }
+
+  /* ── Lang toggle ── */
+  body.zh [data-en] { display: none; }
+  body:not(.zh) [data-zh] { display: none; }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">Jane 🔵</div>
+  <ul class="nav-links">
+    <li><a href="#about"><span data-en>About</span><span data-zh>关于我</span></a></li>
+    <li><a href="#experience"><span data-en>Experience</span><span data-zh>经历</span></a></li>
+    <li><a href="#projects"><span data-en>Projects</span><span data-zh>作品</span></a></li>
+    <li><a href="#blog"><span data-en>Stories</span><span data-zh>日志</span></a></li>
+    <li><a href="#contact"><span data-en>Contact</span><span data-zh>联系</span></a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-lang">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('zh')">中文</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="deco-dots" id="dots"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag anim-1">
+      <span data-en>Statistics · UBC · Vancouver, BC</span>
+      <span data-zh>统计学 · UBC · 温哥华</span>
+    </div>
+
+    <div class="lang-badge anim-2" id="langBadge">中文</div>
+    <h1 class="hero-name anim-2">
+      <span class="greeting-prefix" id="greetPrefix">你好，我是</span>
+      <span class="greeting-name">Jane</span>
+    </h1>
+
+    <p class="hero-subtitle-cn anim-3">数学 · 美感 · 好奇心</p>
+
+    <p class="hero-desc anim-4">
+      <span data-en>A Statistics student at UBC with a love for data, teaching, and making things. Trilingual in Mandarin, English & Japanese — and a lifelong Doraemon fan.</span>
+      <span data-zh>即将就读UBC统计学，喜欢数据、教学和做东西。会中文、英文、日语和法语，哆啦A梦的忠实粉丝。</span>
+    </p>
+
+    <div class="dora-badge anim-4">🔵
+      <span data-en>Doraemon fan since forever ✦</span>
+      <span data-zh>哆啦A梦骨灰级粉丝 ✦</span>
+    </div>
+
+    <div class="hero-btns anim-5">
+      <a href="#experience" class="btn-primary">
+        <span data-en>My Experience</span><span data-zh>查看经历</span>
+      </a>
+      <a href="#contact" class="btn-secondary">
+        <span data-en>Say Hello ✉</span><span data-zh>打个招呼 ✉</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <p class="section-label"><span data-en>About Me</span><span data-zh>关于我</span></p>
+  <h2 class="section-title">
+    <span data-en>A little bit about <em>me</em></span>
+    <span data-zh>说说我自己</span>
+  </h2>
+  <p class="section-sub">
+    <span data-en>From design engineering in China → Coquitlam College → UBC Science.</span>
+    <span data-zh>从国内设计工科 → Coquitlam College → UBC理学院，每一步都算数。</span>
+  </p>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        <span data-en>I started in a design engineering program in China before choosing to restart at Coquitlam College in Canada — not as a detour, but as a deliberate return to what I love: mathematics, logic, and the elegance of data.</span>
+        <span data-zh>我曾在国内学习设计工程，后来选择在加拿大的Coquitlam College重新出发。不是绕路，而是回归我真正热爱的东西：数学、逻辑，还有数据里的那种秩序感。</span>
+      </p>
+      <p>
+        <span data-en>Along the way I've tutored peers in math and chemistry, volunteered at the library, and served busy tables at Haidilao — every experience taught me something.</span>
+        <span data-zh>一路上，我辅导过同学的数学和化学，在图书馆做过志愿者，也在海底捞端过盘子——每一段经历都教会了我一些东西。</span>
+      </p>
+      <div class="tags">
+        <span class="tag tag-rose">Statistics</span>
+        <span class="tag tag-rose">Data Science</span>
+        <span class="tag tag-sage">Tutoring</span>
+        <span class="tag tag-sage">PHP / HTML</span>
+        <span class="tag tag-lavender">日本語</span>
+        <span class="tag tag-lavender">中文 · English · Français</span>
+        <span class="tag tag-blue">哆啦A梦 🔵</span>
+      </div>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label"><span data-en>Languages spoken</span><span data-zh>会的语言</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">48</div>
+        <div class="stat-label"><span data-en>Transfer credits to UBC</span><span data-zh>转入UBC的学分</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="font-size:1.5rem">UBC</div>
+        <div class="stat-label"><span data-en>BSc Statistics, Fall 2026</span><span data-zh>统计学本科，2026秋</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">∞</div>
+        <div class="stat-label"><span data-en>Love for Doraemon</span><span data-zh>对哆啦A梦的喜爱</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience" class="alt-bg">
+  <p class="section-label"><span data-en>Experience</span><span data-zh>工作经历</span></p>
+  <h2 class="section-title">
+    <span data-en>Where I've <em>worked</em></span>
+    <span data-zh>我做过的工作</span>
+  </h2>
+  <p class="section-sub">
+    <span data-en>Part-time roles that shaped how I think about people, patience, and purpose.</span>
+    <span data-zh>每一份兼职，都让我更了解自己和他人。</span>
+  </p>
+  <div class="exp-list">
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role"><span data-en>Peer Tutor</span><span data-zh>同伴辅导员</span></div>
+          <div class="exp-org">Coquitlam College — Vancouver, BC</div>
+        </div>
+        <div class="exp-date"><span data-en>Sep 2024 – Apr 2025</span><span data-zh>2024年9月 – 2025年4月</span></div>
+      </div>
+      <ul class="exp-bullets">
+        <li><span data-en>Provided one-on-one and group tutoring in Mathematics, Calculus, and Chemistry, helping students break through difficult concepts.</span><span data-zh>为同学提供数学、微积分及化学的一对一及小组辅导，协助理解重难点知识。</span></li>
+        <li><span data-en>Adapted teaching approaches to individual learning styles, effectively improving student outcomes and confidence.</span><span data-zh>针对不同学生的学习需求灵活调整讲解方式，有效提升学习成效与学科信心。</span></li>
+        <li><span data-en>Guided students in developing systematic study methods and exam strategies for midterms and finals.</span><span data-zh>指导学生建立系统化的学习方法与复习策略，帮助其应对期中、期末考试。</span></li>
+        <li><span data-en>Maintained full academic workload while fulfilling tutoring responsibilities, demonstrating strong time management.</span><span data-zh>在保持满课时学业负荷的同时坚持履行辅导职责，展现较强的时间管理能力。</span></li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role"><span data-en>Library Volunteer</span><span data-zh>图书馆志愿者</span></div>
+          <div class="exp-org">Coquitlam College — Vancouver, BC</div>
+        </div>
+        <div class="exp-date"><span data-en>Jan 2026 – Apr 2026</span><span data-zh>2026年1月 – 2026年4月</span></div>
+      </div>
+      <ul class="exp-bullets">
+        <li><span data-en>Managed front-desk operations including book loans, returns, and reader inquiries with a friendly, efficient approach.</span><span data-zh>负责前台接待工作，包括图书借还登记及回答读者咨询，提供高效友好的服务。</span></li>
+        <li><span data-en>Assisted faculty and students in locating resources; became familiar with the library management system.</span><span data-zh>协助师生查找馆藏资源，熟悉图书馆管理系统的基本操作。</span></li>
+        <li><span data-en>Organized and reshelved materials to maintain a quiet, orderly learning environment.</span><span data-zh>负责馆藏资料的整理与归位，维护图书馆安静有序的学习环境。</span></li>
+        <li><span data-en>Collaborated closely with the library team on daily operational tasks.</span><span data-zh>与馆员团队密切配合，协助完成日常运营任务。</span></li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role"><span data-en>Server</span><span data-zh>服务员</span></div>
+          <div class="exp-org">Haidilao Hot Pot — Burnaby, BC</div>
+        </div>
+        <div class="exp-date"><span data-en>Dec 2025 – Jan 2026</span><span data-zh>2025年12月 – 2026年1月</span></div>
+      </div>
+      <ul class="exp-bullets">
+        <li><span data-en>Delivered professional, attentive dining service in a high-traffic environment known for exceptional hospitality.</span><span data-zh>在高峰客流量环境下为顾客提供专业、热情的餐饮服务。</span></li>
+        <li><span data-en>Guided guests through the full dining experience — ordering, seating, and meal service — maximising satisfaction.</span><span data-zh>协助顾客完成点餐、落座及就餐体验全流程，有效提升顾客满意度。</span></li>
+        <li><span data-en>Managed multiple tables simultaneously, maintaining a smooth and efficient service rhythm.</span><span data-zh>同时管理多桌服务，保持高效有序的服务节奏。</span></li>
+        <li><span data-en>Coordinated with front-of-house and kitchen teams to ensure seamless restaurant operations.</span><span data-zh>与前厅及后厨团队协作配合，确保餐厅整体运营顺畅。</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <p class="section-label"><span data-en>Projects</span><span data-zh>作品 & 项目</span></p>
+  <h2 class="section-title">
+    <span data-en>Things I've <em>built</em></span>
+    <span data-zh>我做过的东西</span>
+  </h2>
+  <p class="section-sub">
+    <span data-en>Code, economics, and a little bit of heart.</span>
+    <span data-zh>代码、经济学，还有一点用心。</span>
+  </p>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-icon ic-rose">🛍️</div>
+      <h3>Campus Store</h3>
+      <p>
+        <span data-en>A PHP-based product order system with form handling, file I/O, and XSS protection. Built for CC's web dev course.</span>
+        <span data-zh>用PHP做的在线商店，包含表单处理、文件读写和XSS防护，CC网页开发课程作业。</span>
+      </p>
+      <a href="#" class="project-link"><span data-en>View Project →</span><span data-zh>查看项目 →</span></a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon ic-sage">📊</div>
+      <h3><span data-en>Automatic Fiscal Stabilizers</span><span data-zh>自动财政稳定器</span></h3>
+      <p>
+        <span data-en>An infographic on automatic fiscal stabilizers created for Macroeconomics. Made with Visme.</span>
+        <span data-zh>宏观经济学课程作业，用Visme制作的自动财政稳定器信息图。</span>
+      </p>
+      <a href="https://my.visme.co/view/pvponn7v-infographic-automatic-fiscal-stabilizers-jingwen-2" target="_blank" class="project-link">
+        <span data-en>View Infographic →</span><span data-zh>查看信息图 →</span>
+      </a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon ic-lavender">🔢</div>
+      <h3><span data-en>Stats Explorations</span><span data-zh>统计探索</span></h3>
+      <p>
+        <span data-en>Calculus and linear algebra notes turned into visual mini-projects — math made a little more human.</span>
+        <span data-zh>把微积分和线代笔记做成可视化小项目，让数学更有温度。</span>
+      </p>
+      <a href="#" class="project-link"><span data-en>Coming soon →</span><span data-zh>即将上线 →</span></a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon ic-blue">🔵</div>
+      <h3><span data-en>Doraemon Corner</span><span data-zh>哆啦A梦小角落</span></h3>
+      <p>
+        <span data-en>A little fan page for my favourite robot cat. Stay tuned! ✨</span>
+        <span data-zh>为我最爱的机器猫做的小页面，敬请期待！✨</span>
+      </p>
+      <a href="#" class="project-link"><span data-en>Coming soon ✨</span><span data-zh>即将上线 ✨</span></a>
+    </div>
+
+  </div>
+</section>
+
+<!-- Blog / Stories -->
+<section id="blog" class="alt-bg">
+  <p class="section-label"><span data-en>Stories</span><span data-zh>日志 & 故事</span></p>
+  <h2 class="section-title">
+    <span data-en>Things I've <em>written</em></span>
+    <span data-zh>我写的一些东西</span>
+  </h2>
+  <p class="section-sub">
+    <span data-en>Life, study, and the occasional Doraemon thought.</span>
+    <span data-zh>生活、学习，还有偶尔冒出来的哆啦A梦感想。</span>
+  </p>
+
+  <div class="blog-list">
+
+    <!-- ✏️ 在这里加新文章 — 复制下面一整个 post-card div，改日期/标签/标题/摘要/链接就好 -->
+
+    <div class="post-card">
+      <div class="post-meta">
+        <span class="post-date">2025年X月X日</span>
+        <span class="post-tag pt-life"><span data-en>Life</span><span data-zh>生活</span></span>
+      </div>
+      <div class="post-title">
+        <span data-en>Your first story title goes here</span>
+        <span data-zh>你的第一篇故事标题写这里</span>
+      </div>
+      <div class="post-excerpt">
+        <span data-en>Write 2–3 sentences here to preview your story. Make the reader curious enough to click.</span>
+        <span data-zh>在这里写2-3句摘要，让读者忍不住想点进去读完。可以是一个细节、一句感受，或者一个问题。</span>
+      </div>
+      <a href="#" class="post-read"><span data-en>Read more →</span><span data-zh>继续阅读 →</span></a>
+    </div>
+
+  </div>
+
+  <div class="blog-note">
+    💡 <strong>怎么加新文章：</strong>找到上面 <code>&lt;!-- ✏️ 在这里加新文章 --&gt;</code> 的注释，复制一个 <code>post-card</code> 块，填入你的日期、标签、标题和摘要就好。标签颜色：<code>pt-life</code> 粉 / <code>pt-study</code> 紫 / <code>pt-dora</code> 蓝 / <code>pt-work</code> 绿。正文可以另建 <code>post-1.html</code>，把链接填入 href。
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="contact-card">
+    <h2><span data-en>Let's connect ✦</span><span data-zh>来聊聊吧 ✦</span></h2>
+    <p>
+      <span data-en>Whether it's about statistics, web dev, Doraemon, or just a friendly hello — my inbox is always open.</span>
+      <span data-zh>不管是聊统计、聊代码、聊哆啦A梦，还是只是想打个招呼——随时欢迎。</span>
+    </p>
+    <div class="contact-links">
+      <a href="mailto:jingwenw0110@gmail.com" class="contact-link">📬 jingwenw0110@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jingwen-wang-78a67435a" target="_blank" class="contact-link">💼 LinkedIn</a>
+      <a href="#" class="contact-link">🐙 GitHub</a>
+      <a href="#" class="contact-link">📄 <span data-en>Resume</span><span data-zh>简历</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>
+    <span data-en>Made with <span>✨</span> by Jane · Vancouver, BC · Doraemon fan forever 🔵</span>
+    <span data-zh>王婧雯 用 <span>✨</span> 亲手做的 · 温哥华 · 哆啦A梦永远的粉丝 🔵</span>
+  </p>
+</footer>
+
+<script>
+  /* Deco dots */
+  const dotsEl = document.getElementById('dots');
+  for (let i = 0; i < 25; i++) {
+    const d = document.createElement('div');
+    d.className = 'deco-dot';
+    dotsEl.appendChild(d);
+  }
+
+  /* Greeting rotation */
+  const greetings = [
+    { text: '你好，我是',          badge: '中文',     delay: 2800 },
+    { text: "Hi, I'm",            badge: 'English',  delay: 2600 },
+    { text: 'Bonjour, je suis',   badge: 'Français', delay: 2800 },
+    { text: 'わたしは、わたしは',          badge: '日本語',   delay: 2600 },
+  ];
+  let gIdx = 0;
+  const prefixEl = document.getElementById('greetPrefix');
+  const badgeEl  = document.getElementById('langBadge');
+
+  function nextGreeting() {
+    prefixEl.classList.remove('prefix-in');
+    prefixEl.classList.add('prefix-out');
+    setTimeout(() => {
+      gIdx = (gIdx + 1) % greetings.length;
+      prefixEl.textContent = greetings[gIdx].text;
+      badgeEl.textContent  = greetings[gIdx].badge;
+      prefixEl.classList.remove('prefix-out');
+      prefixEl.classList.add('prefix-in');
+      setTimeout(nextGreeting, greetings[gIdx].delay);
+    }, 300);
+  }
+  setTimeout(nextGreeting, greetings[0].delay);
+
+  /* Language toggle */
+  function setLang(lang) {
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    if (lang === 'zh') {
+      document.body.classList.add('zh');
+      document.querySelectorAll('.lang-btn')[1].classList.add('active');
+    } else {
+      document.body.classList.remove('zh');
+      document.querySelectorAll('.lang-btn')[0].classList.add('active');
+    }
+  }
+</script>
+</body>
+</html>
